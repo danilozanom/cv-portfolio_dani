@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Lozano – Currículum</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --accent: #00e5ff;
+    --accent2: #b4ff00;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lineGrow {
+    from { width: 0; }
+    to   { width: 100%; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(0,229,255,0); }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .cv {
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    height: 2px; background: var(--accent);
+    animation: lineGrow 1.2s ease 0.3s both;
+  }
+
+  /* Photo */
+  .photo-wrap {
+    width: 105px;
+    height: 130px;
+    border-radius: 6px;
+    border: 2px solid var(--accent);
+    overflow: hidden;
+    box-shadow: 0 0 16px rgba(0,229,255,0.2);
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 8%;
+  }
+  .name-col {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .name-block .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .name-block h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 100px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  .name-block h1 span {
+    color: var(--accent);
+  }
+  .name-block .title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: right;
+    animation: fadeUp 0.7s ease 0.2s both;
+    opacity: 0;
+  }
+  .contact-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .contact-item span.icon {
+    color: var(--accent);
+    font-size: 13px;
+  }
+
+  /* ── GRID LAYOUT ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 48px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Sobre mí */
+  .about-text {
+    font-size: 13.5px;
+    color: #ccc;
+    line-height: 1.75;
+  }
+
+  /* Idiomas */
+  .lang-item {
+    margin-bottom: 14px;
+  }
+  .lang-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .lang-header span:last-child {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+  }
+  .lang-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    animation: lineGrow 1.2s ease 0.6s both;
+  }
+
+  /* Aptitudes */
+  .aptitudes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .aptitud-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .aptitud-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Habilidades */
+  .skill-item {
+    margin-bottom: 12px;
+  }
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .skill-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+  }
+  .dot.filled {
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; opacity: 0; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; opacity: 0; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; opacity: 0; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; opacity: 0; }
+  .timeline-item:nth-child(5) { animation-delay: 0.5s; opacity: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px; top: 7px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .tl-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .tl-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  .tl-desc {
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.65;
+  }
+
+  /* Badge nuevo */
+  .badge-new {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--bg);
+    background: var(--accent2);
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .footer-accent {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+  }
+
+  @media print {
+    body { background: white; color: black; padding: 20px; }
+    :root { --bg: white; --surface: #f5f5f5; --text: #111; --muted: #555; --border: #ddd; --accent: #0077aa; --accent2: #558800; }
+    @keyframes fadeUp, lineGrow, pulse { from {} to {} }
+  }
+
+  @media (max-width: 680px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .header { grid-template-columns: 1fr; }
+    .contact-block { text-align: left; }
+    .contact-item { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="cv">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="name-col">
+      <div class="photo-wrap">
+        <img src="data:image/jpeg;base64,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" alt="Daniel Lozano">
+      </div>
+      <div class="name-block">
+        <p class="label">// Currículum Vitae</p>
+        <h1>DANIEL<br><span>LOZANO</span></h1>
+        <p class="title">Técnico SMR Junior | Soporte Informático, Redes y Sistemas</p>
+      </div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-item"><span class="icon">◎</span> Valdemoro, Madrid 28341</div>
+      <div class="contact-item"><span class="icon">◎</span> +34 640 825 477</div>
+      <div class="contact-item"><span class="icon">◎</span> <a href="mailto:danielozano07@outlook.es">danielozano07@outlook.es</a></div>
+      <div class="contact-item"><span class="icon">◎</span> Carnet B1 · Vehículo propio</div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body-grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div>
+        <p class="section-label">Sobre mí</p>
+        <p class="about-text">
+          Técnico junior en Sistemas Microinformáticos y Redes, con formación en soporte IT, redes TCP/IP, mantenimiento de equipos y fundamentos de cloud con Azure. He realizado prácticas en entornos informáticos y busco una primera oportunidad laboral en soporte técnico, helpdesk o administración básica de sistemas. Me considero una persona responsable, resolutiva, con capacidad de aprendizaje y buena adaptación al trabajo en equipo.
+        </p>
+      </div>
+
+      <div>
+        <p class="section-label">Idiomas</p>
+        <div class="lang-item">
+          <div class="lang-header"><span>Español</span><span>Nativo</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-header"><span>Inglés</span><span>B2</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label">Competencias personales</p>
+        <div class="aptitudes-grid">
+          <span class="aptitud-tag">Responsabilidad</span>
+          <span class="aptitud-tag">Aprendizaje rápido</span>
+          <span class="aptitud-tag">Res. de problemas</span>
+          <span class="aptitud-tag">Trabajo en equipo</span>
+          <span class="aptitud-tag">Atención al detalle</span>
+          <span class="aptitud-tag">Proactividad</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label">Movilidad</p>
+        <div style="background: rgba(0,229,255,0.06); border: 1px solid var(--accent); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="color:var(--accent); font-size:16px;">🚗</span>
+            <span style="font-size:13px; font-weight:600; color:var(--text);">Carnet de conducir B1</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="color:var(--accent); font-size:16px;">✓</span>
+            <span style="font-size:13px; color:#ccc;">Vehículo propio para desplazamientos</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label">Habilidades técnicas</p>
+
+        <div class="skill-item">
+          <div class="skill-header"><span style="color:var(--accent2); font-weight:700;">Hardware &amp; Software</span></div>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header"><span>Soporte técnico (Helpdesk)</span></div>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header"><span>Redes TCP/IP &amp; Switching</span></div>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header"><span>Cloud Computing (Azure)</span></div>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- FORMACIÓN ACADÉMICA -->
+      <div>
+        <p class="section-label">Formación académica</p>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <p class="tl-date">Desde 2024</p>
+            <p class="tl-title">CFGM – Sistemas Microinformáticos y Redes <span class="badge-new">Finalizado</span></p>
+            <p class="tl-subtitle">CEAC FP</p>
+            <p class="tl-desc">Formación en instalación, mantenimiento y administración de sistemas microinformáticos y redes locales. Amplia experiencia práctica a través de las FCT.</p>
+          </div>
+
+          <div class="timeline-item">
+            <p class="tl-date">2019 – 2024</p>
+            <p class="tl-title">E.S.O.</p>
+            <p class="tl-subtitle">IES Maestro Matías Bravo · Valdemoro, Madrid</p>
+            <p class="tl-desc">Educación Secundaria Obligatoria completada en Valdemoro.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EXPERIENCIA / PRÁCTICAS -->
+      <div style="margin-top: 40px;">
+        <p class="section-label">Experiencia / Prácticas</p>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <p class="tl-date">Mar – Jun 2026</p>
+            <p class="tl-title">FCT – 2.º CFGM SMR <span class="badge-new">Nuevo</span></p>
+            <p class="tl-subtitle">Ciudad Universitaria, Madrid</p>
+            <p class="tl-desc">Realización de las prácticas formativas de 2.º curso del CFGM de Sistemas Microinformáticos y Redes en Ciudad Universitaria, Madrid, consolidando conocimientos avanzados de redes y sistemas.</p>
+          </div>
+
+          <div class="timeline-item">
+            <p class="tl-date">Feb – Mar 2025</p>
+            <p class="tl-title">FCT – 1.º CFGM SMR</p>
+            <p class="tl-subtitle">MCM Informática, Madrid</p>
+            <p class="tl-desc">Realización de prácticas formativas en MCM Informática como técnico de sistemas, aplicando conocimientos de redes, mantenimiento de equipos y soporte técnico a usuarios.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CERTIFICACIONES IT -->
+      <div style="margin-top: 40px;">
+        <p class="section-label">Certificaciones IT</p>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <p class="tl-date">Abril 2026</p>
+            <p class="tl-title" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              Microsoft Certified: Azure Fundamentals (AZ-900) <span class="badge-new">Nuevo</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 90" width="56" height="63" style="vertical-align:middle; flex-shrink:0;">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3a5c"/>
+      <stop offset="100%" style="stop-color:#0a1f35"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e88e5"/>
+      <stop offset="100%" style="stop-color:#0d47a1"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield outer border -->
+  <path d="M40 2 L75 18 L75 52 Q75 75 40 88 Q5 75 5 52 L5 18 Z" fill="#2a2a2a" stroke="#00e5ff" stroke-width="1.5"/>
+  <!-- Shield inner dark -->
+  <path d="M40 7 L70 21 L70 52 Q70 72 40 83 Q10 72 10 52 L10 21 Z" fill="url(#shieldGrad)"/>
+  <!-- Blue bottom half -->
+  <path d="M40 45 Q10 48 10 52 L10 52 Q10 72 40 83 Q70 72 70 52 L70 52 Q70 48 40 45 Z" fill="url(#blueGrad)"/>
+  <!-- Ribbon/banner -->
+  <rect x="4" y="34" width="72" height="22" rx="4" fill="#f0f4f8" stroke="#c0ccd8" stroke-width="0.5"/>
+  <!-- AZ-900 text on ribbon -->
+  <text x="40" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="900" fill="#1a1a2e" letter-spacing="0.5">AZURE</text>
+  <text x="40" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#1a1a2e" letter-spacing="0.3">FUNDAMENTALS</text>
+  <!-- Star in blue area -->
+  <polygon points="40,62 42.5,69 50,69 44,73.5 46.5,80.5 40,76 33.5,80.5 36,73.5 30,69 37.5,69" fill="white" opacity="0.9"/>
+  <!-- Microsoft text top -->
+  <text x="40" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="900" fill="#00e5ff" letter-spacing="0.5">Microsoft</text>
+  <text x="40" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="600" fill="#aaccee" letter-spacing="1">CERTIFIED</text>
+</svg>
+            </p>
+            <p class="tl-subtitle">Certificación oficial Microsoft</p>
+            <p class="tl-desc">Conocimientos fundamentales en servicios cloud de Azure: conceptos de nube, servicios principales, seguridad, privacidad, cumplimiento y modelos de precios.</p>
+          </div>
+
+          <div class="timeline-item">
+            <p class="tl-date">Abril 2026</p>
+            <p class="tl-title" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              Cisco Certified Support Technician (CCST): IT Support <span class="badge-new">Nuevo</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="56" height="56" style="vertical-align:middle; flex-shrink:0;">
+  <defs>
+    <linearGradient id="ciscoTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1ba0d1"/>
+      <stop offset="100%" style="stop-color:#0d6e8e"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer circle -->
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#d0d0d0" stroke-width="1"/>
+  <!-- Left arc -->
+  <path d="M 15 30 Q 8 50 15 70" fill="none" stroke="url(#ciscoTeal)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Right arc -->
+  <path d="M 85 30 Q 92 50 85 70" fill="none" stroke="url(#ciscoTeal)" stroke-width="5" stroke-linecap="round"/>
+  <!-- CISCO text -->
+  <text x="50" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#e0e0e0" letter-spacing="1.5">CISCO</text>
+  <text x="50" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" fill="#b0b0b0" letter-spacing="1">CERTIFIED</text>
+  <!-- CCST text -->
+  <text x="50" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#ffffff" letter-spacing="0.5">CCST</text>
+  <!-- Divider lines -->
+  <line x1="22" y1="42" x2="78" x2="42" stroke="#808080" stroke-width="0.5"/>
+  <line x1="22" y1="64" x2="78" y2="64" stroke="#808080" stroke-width="0.5"/>
+  <!-- IT SUPPORT text -->
+  <text x="50" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#d0d0d0" letter-spacing="0.8">IT SUPPORT</text>
+</svg>
+            </p>
+            <p class="tl-subtitle">Certificación oficial Cisco</p>
+            <p class="tl-desc">Competencias fundamentales en soporte técnico, resolución de problemas, mantenimiento de infraestructura IT y gestión de dispositivos de red.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- OTRAS CERTIFICACIONES -->
+      <div style="margin-top: 40px;">
+        <p class="section-label">Otras certificaciones</p>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <p class="tl-date">Marzo 2026</p>
+            <p class="tl-title">Título de Socorrismo Acuático <span class="badge-new">Nuevo</span></p>
+            <p class="tl-subtitle">FMSS – Federación Madrileña de Salvamento y Socorro · Homologación RFESS</p>
+            <p class="tl-desc">Título oficial de Socorrista Acuático con homologación nacional (RFESS), acreditando competencias en rescate acuático, primeros auxilios y gestión de emergencias.</p>
+          </div>
+
+          <div class="timeline-item">
+            <p class="tl-date">2024</p>
+            <p class="tl-title">Título 4 + Empresa</p>
+            <p class="tl-subtitle">Certificado de iniciación al mundo laboral</p>
+            <p class="tl-desc">Programa formativo de 5 días en entorno empresarial, desarrollando habilidades de comunicación y trabajo en equipo.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- OTRAS ACTIVIDADES -->
+      <div style="margin-top: 40px;">
+        <p class="section-label">Otras actividades</p>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <p class="tl-date">Desde 2024</p>
+            <p class="tl-title">Árbitro de Fútbol</p>
+            <p class="tl-subtitle">CAFM – Comité Árbitros Fútbol de Madrid</p>
+            <p class="tl-desc">Árbitro federado en activo, ejerciendo funciones de arbitraje en competiciones de fútbol en la Comunidad de Madrid.</p>
+          </div>
+
+        </div>
+      </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-text">Daniel Lozano — Actualizado mayo 2026</span>
+  </footer>
+
+  </div>
+  </main>
+
+</div>
+</div>
+
+</body>
+</html>
