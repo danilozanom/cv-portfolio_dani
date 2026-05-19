@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaje cifrado incoming...</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Orbitron:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background: #0a0a0a;
+            color: #00ff41;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .terminal-container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .terminal-header {
+            background: #1a1a1a;
+            border: 2px solid #00ff41;
+            border-bottom: none;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+
+        .terminal-btn {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn-close { background: #ff5f56; }
+        .btn-minimize { background: #ffbd2e; }
+        .btn-maximize { background: #27c93f; }
+
+        .terminal-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            margin-left: 10px;
+            color: #00ff41;
+        }
+
+        .terminal-body {
+            background: #000;
+            border: 2px solid #00ff41;
+            padding: 30px;
+            min-height: 600px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            position: relative;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 65, 0.3);
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .typing-text {
+            font-size: 24px;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 24px;
+            background: #00ff41;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .prompt {
+            color: #ff6b6b;
+            margin-right: 10px;
+        }
+
+        .system-msg {
+            color: #ffd93d;
+            font-size: 20px;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #ffd93d;
+        }
+
+        .love-meter {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #00ff41;
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .love-meter-title {
+            color: #ff6b6b;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff6b6b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #1a1a1a;
+            border: 2px solid #00ff41;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8787, #ff6b6b);
+            animation: loading 2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .ascii-art {
+            color: #ff6b6b;
+            font-size: 16px;
+            line-height: 1.2;
+            margin: 30px 0;
+            text-align: center;
+            text-shadow: 0 0 10px #ff6b6b;
+            white-space: pre;
+        }
+
+        .glitch {
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+            98% { transform: translate(2px, 2px); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            border: 1px solid #00ff41;
+            padding: 15px;
+            background: rgba(0, 255, 65, 0.05);
+            text-align: center;
+        }
+
+        .stat-label {
+            color: #ffd93d;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            color: #ff6b6b;
+            font-size: 32px;
+            text-shadow: 0 0 15px #ff6b6b;
+        }
+
+        .achievement {
+            border: 2px solid #ffd93d;
+            padding: 15px;
+            margin: 20px 0;
+            background: rgba(255, 217, 61, 0.05);
+        }
+
+        .achievement-title {
+            color: #ffd93d;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ffd93d;
+        }
+
+        .signature-box {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px solid #ff6b6b;
+            text-align: right;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .signature-text {
+            color: #ff6b6b;
+            font-size: 28px;
+            text-shadow: 0 0 15px #ff6b6b;
+        }
+
+        .easter-egg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 14px;
+            color: #666;
+            z-index: 10;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .easter-egg:hover {
+            color: #00ff41;
+        }
+
+        @media (max-width: 768px) {
+            .typing-text {
+                font-size: 18px;
+            }
+
+            .terminal-body {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <span class="terminal-btn btn-close"></span>
+            <span class="terminal-btn btn-minimize"></span>
+            <span class="terminal-btn btn-maximize"></span>
+            <span class="terminal-title">AMOR.SYSTEM v2.0 - [MENSAJE CIFRADO DETECTADO]</span>
+        </div>
+
+        <div class="terminal-body">
+            <div class="scan-line"></div>
+            
+            <div id="terminal-content">
+                <div class="system-msg">[SISTEMA] Descifrando mensaje...</div>
+                <div class="system-msg">[SISTEMA] Autenticación biométrica: ✓ APROBADA</div>
+                <div class="system-msg">[SISTEMA] Nivel de encriptación: AMOR_INFINITO</div>
+                <br>
+                
+                <div class="love-meter">
+                    <div class="love-meter-title">❤️ MEDIDOR DE AMOR ❤️</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill">∞% CARGADO</div>
+                    </div>
+                </div>
+
+                <div class="ascii-art">
+   _____ _____ 
+  |  _  |  _  |
+  | |_| | |_| |
+  |  _  |  _  |
+  |_| |_|_| |_|
+ 18 AÑOS DESBLOQUEADOS
+                </div>
+
+                <div class="typing-text" id="typed-text"></div>
+
+                <div class="stats-grid" id="stats" style="display: none;">
+                    <div class="stat-box">
+                        <div class="stat-label">AÑOS JUNTOS</div>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">NIVEL DE ORGULLO</div>
+                        <div class="stat-value">MAX</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">CONCIERTOS PENDING</div>
+                        <div class="stat-value">∞</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">VIAJE A MENORCA</div>
+                        <div class="stat-value">SOON</div>
+                    </div>
+                </div>
+
+                <div class="achievement" id="achievements" style="display: none;">
+                    <div class="achievement-title">🏆 LOGROS DESBLOQUEADOS 🏆</div>
+                    <div class="typing-text">
+                        ✓ NIVEL 18 ALCANZADO<br>
+                        ✓ ESTUDIAR + TRABAJAR [MODO DIFÍCIL]<br>
+                        ✓ SUPERAR BACHES COMO UNA CAMPEONA<br>
+                        ✓ MAESTRÍA EN COCINAR JUNTOS<br>
+                        ✓ ONBURGUER ULTIMATE FAN<br>
+                        ✓ INVIERNO DURO COMPLETADO: 95%<br>
+                        ✓ PRÓXIMA AVENTURA: CRUCERO ACTIVADO<br>
+                    </div>
+                </div>
+
+                <div class="signature-box" id="signature" style="display: none;">
+                    <div class="signature-text glitch">TE AMO ❤️</div>
+                    <div style="color: #00ff41; font-size: 18px; margin-top: 10px;">
+                        - Tu friki favorito
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="easter-egg" onclick="activateEasterEgg()">
+        Presiona [CTRL + L] para activar modo secreto...
+    </div>
+
+    <script>
+        // Efecto Matrix
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = '01❤️';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Texto con efecto de escritura
+        const fullText = `<span class="prompt">></span> INICIANDO PROTOCOLO_CUMPLEAÑOS.exe...\n\n<span class="prompt">></span> Hola mi amor,\n\n¿Qué te voy a decir que no sepas ya? Muchas felicidades por tus 18 añitos. Parece mentira que te conozco desde que tenías 16... Han sido dos años increíbles a tu lado.\n\nSolo puedo decirte que estoy súper orgulloso de ti, de cómo has crecido y evolucionado en este tiempo, y sobre todo de cómo superas las cosas con todos los baches que has ido teniendo. Que si una cosa, que si la otra... pero todo esfuerzo tiene su recompensa, y tú eres la prueba de ello.\n\nAhora estudias y trabajas a la vez. No todo el mundo puede decir lo mismo, y menos hacerlo. Eso dice mucho de ti, honra tu valentía, tu paciencia y tu capacidad de superación.\n\nTodo este invierno tan duro que has tenido empieza a llegar a su fin. Empezando por el crucero al que te vas, nuestros conciertos, y nuestro viaje a la gran Menorca... ¡Quién lo iba a decir! Nos vamos a ir juntos, a vivir la mejor experiencia en todos los ámbitos, sin duda.\n\nMe encanta todo lo que compartimos: nuestras escapadas al OnBurguer cuando nos apetece darnos un capricho (siempre), esos momentos en la cocina preparando algo juntos, riendo mientras intentamos que no se nos queme nada... Los pequeños detalles que tienes conmigo, esos gestos que hacen que cada día sea especial.\n\nMil gracias por cómo eres conmigo, cómo me tratas y lo bien que me quieres. No me puedo sentir mejor contigo. Cada momento a tu lado es un regalo.\n\nSigue así, eres increíble.\n\n<span class="prompt">></span> FIN_DE_TRANSMISIÓN`;
+
+        let i = 0;
+        const typedTextElement = document.getElementById('typed-text');
+        const speed = 15; // velocidad de escritura
+
+        function typeWriter() {
+            if (i < fullText.length) {
+                const char = fullText.charAt(i);
+                
+                if (fullText.substr(i, 6) === '<span ') {
+                    const endTag = fullText.indexOf('>', i);
+                    typedTextElement.innerHTML += fullText.substring(i, endTag + 1);
+                    i = endTag + 1;
+                } else if (fullText.substr(i, 7) === '</span>') {
+                    typedTextElement.innerHTML += '</span>';
+                    i += 7;
+                } else {
+                    typedTextElement.innerHTML += char === '\n' ? '<br>' : char;
+                    i++;
+                }
+                
+                setTimeout(typeWriter, speed);
+                
+                // Scroll automático
+                window.scrollTo(0, document.body.scrollHeight);
+            } else {
+                // Mostrar stats cuando termine de escribir
+                setTimeout(() => {
+                    document.getElementById('stats').style.display = 'grid';
+                    setTimeout(() => {
+                        document.getElementById('achievements').style.display = 'block';
+                        setTimeout(() => {
+                            document.getElementById('signature').style.display = 'block';
+                        }, 1000);
+                    }, 1000);
+                }, 500);
+            }
+        }
+
+        // Iniciar escritura después de un delay
+        setTimeout(typeWriter, 2000);
+
+        // Easter egg
+        let secretCode = '';
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'l') {
+                activateEasterEgg();
+            }
+        });
+
+        function activateEasterEgg() {
+            const audio = new Audio();
+            // Sonido de "nivel completado" 8-bit
+            alert('🎮 CÓDIGO SECRETO ACTIVADO 🎮\n\n"Eres la mejor jugadora 2 de mi vida.\nPlayer 1 y Player 2 forever ❤️"\n\n🏆 Achievement Unlocked: CORAZÓN HACKEADO');
+        }
+
+        // Glitch effect aleatorio
+        setInterval(() => {
+            const glitchElements = document.querySelectorAll('.glitch');
+            glitchElements.forEach(el => {
+                if (Math.random() > 0.95) {
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = 'glitch 3s infinite';
+                    }, 10);
+                }
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
